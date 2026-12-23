@@ -12,6 +12,12 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "user_in_rol")
 public class UserInRol {
+    public UserInRol(){}
+    
+    public UserInRol(User user, Role role) {
+        this.user = user;
+        this.role = role;
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

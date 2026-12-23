@@ -1,5 +1,7 @@
 package com.example.users.config;
 
+import java.util.logging.Logger;
+
 import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.cache.concurrent.ConcurrentMapCacheManager;

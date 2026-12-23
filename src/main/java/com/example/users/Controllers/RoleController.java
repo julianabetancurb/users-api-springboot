@@ -2,9 +2,12 @@ package com.example.users.Controllers;
 
 import java.util.List;
 
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,9 +17,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.users.UsersApplication;
 import com.example.users.Services.RoleService;
 import com.example.users.entities.Role;
-
+import org.slf4j.Logger;
 
 @RestController
 @RequestMapping("/roles")
@@ -25,8 +29,17 @@ public class RoleController {
     @Autowired
     private RoleService service;
 
+    public static final Logger log = LoggerFactory.getLogger(UsersApplication.class);
+
     @GetMapping
     public ResponseEntity<List<Role>> getRoles(){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        log.info("Name {}", authentication.getName());
+        log.info("Principal {}", authentication.getPrincipal());
+        
+        log.info("Credenciales {}", authentication.getCredentials());
+        log.info("Roles {}", authentication.getAuthorities().toString());
         
         return new ResponseEntity<List<Role>>(service.getRoles(), HttpStatus.OK);
 

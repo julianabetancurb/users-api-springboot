@@ -9,6 +9,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -22,7 +23,7 @@ public class UserService {
     @Autowired
     private  UserRepository userRepository;
 
-  
+    @Secured("ROLE_ADMIN")
     public Page<User> getUsers(int page, int size){
         
         return userRepository.findAll(PageRequest.of(page, size));
