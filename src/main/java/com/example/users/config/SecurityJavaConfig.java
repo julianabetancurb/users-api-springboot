@@ -25,6 +25,7 @@ public class SecurityJavaConfig {
         http
             .csrf(csrf -> csrf.ignoringRequestMatchers("/roles"))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.GET, "/hello").permitAll()
                 .requestMatchers(HttpMethod.POST, "/roles").permitAll()
                 .requestMatchers("/roles/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
